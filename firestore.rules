@@ -1,0 +1,27 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /quiz/{quizId}/ergebnisse/{uid} {
+      function hatAbgegeben() {
+        return exists(/databases/$(database)/documents/quiz/$(quizId)/ergebnisse/$(request.auth.uid));
+      }
+
+      // Das eigene Ergebnis immer, die der anderen erst nach dem eigenen Abgeben.
+      allow read: if request.auth != null
+        && (request.auth.uid == uid || hatAbgegeben());
+
+      // Einmal abgeben, danach ist nichts mehr änderbar.
+      allow create: if request.auth != null
+        && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['name', 'antworten', 'abgegeben'])
+        && request.resource.data.name is string
+        && request.resource.data.name.size() > 0
+        && request.resource.data.name.size() <= 40
+        && request.resource.data.antworten is map
+        && request.resource.data.antworten.size() <= 100
+        && request.resource.data.abgegeben == request.time;
+    }
+    // Alles andere bleibt gesperrt.
+  }
+}

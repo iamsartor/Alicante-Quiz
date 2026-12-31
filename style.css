@@ -1,0 +1,78 @@
+@font-face { font-family: Barlow; font-weight: 400; font-display: swap; src: url(fonts/barlow-latin-400-normal.woff2) format("woff2"); }
+@font-face { font-family: Barlow; font-weight: 600; font-display: swap; src: url(fonts/barlow-latin-600-normal.woff2) format("woff2"); }
+@font-face { font-family: "Barlow Condensed"; font-weight: 700; font-display: swap; src: url(fonts/barlow-condensed-latin-700-normal.woff2) format("woff2"); }
+
+:root {
+  color-scheme: light;
+  --wand: #1d3b3a;
+  --auf-wand: #e4efed;
+  --blatt: #ffffff;
+  --tinte: #1b2625;
+  --leise: #586866;
+  --linie: #cfdad8;
+  --rot: #c8322b;
+  --gruen: #1f7a4d;
+  --gruen-hell: #e3f3ea;
+  --rot-hell: #fbe9e7;
+  --schmal: "Barlow Condensed", "Arial Narrow", sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; background: var(--wand); color: var(--tinte); font: 400 1.0625rem/1.5 Barlow, system-ui, sans-serif; }
+main { max-width: 36rem; margin: 0 auto; padding: 1.5rem 1rem 4rem; }
+#hinweis { margin: 0; padding: .6rem 1rem; background: #f4e9c8; color: #3b3110; text-align: center; font-size: .95rem; }
+
+/* Kalenderblatt */
+.blatt { background: var(--blatt); border-radius: 4px; overflow: hidden; margin-bottom: 1.25rem; }
+.kopf { background: var(--rot); color: #fff; display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: .55rem 1.25rem; font: 700 1.375rem/1.2 var(--schmal); }
+.kopf small { font: 600 .95rem Barlow, system-ui, sans-serif; }
+.inhalt { padding: 1.25rem; }
+h1, h2, h3 { line-height: 1.2; margin: 0 0 .75rem; text-wrap: balance; overflow-wrap: anywhere; }
+h1 { font-size: 1.5rem; font-weight: 600; }
+h2 { font: 700 1.625rem/1.2 var(--schmal); }
+h3 { font-size: 1.15rem; font-weight: 600; }
+h1:focus { outline: none; }
+.gross { font: 700 clamp(3.25rem, 17vw, 5.5rem)/.95 var(--schmal); margin: .25rem 0 1rem; }
+p { margin: 0 0 1rem; }
+.leise { color: var(--leise); }
+.foto { display: block; width: 100%; max-height: 65vh; object-fit: contain; background: #e9efee; }
+.foto-fehlt { padding: 2.5rem 1.25rem; background: #e9efee; color: var(--leise); text-align: center; overflow-wrap: anywhere; }
+
+/* Eingaben */
+fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.option { display: flex; align-items: center; gap: .75rem; min-height: 3.25rem; padding: .6rem .9rem; margin-bottom: .6rem; border: 2px solid var(--linie); border-radius: 4px; cursor: pointer; overflow-wrap: anywhere; }
+.option:hover { border-color: var(--leise); }
+.option:has(:checked) { border-color: var(--wand); background: #e8f1ef; font-weight: 600; }
+.option:has(:focus-visible) { outline: 3px solid #6aa9a2; outline-offset: 2px; }
+.option input { flex: none; width: 1.2rem; height: 1.2rem; margin: 0; accent-color: var(--wand); }
+.feldname { display: block; font-weight: 600; margin-bottom: .35rem; }
+.feld { display: flex; align-items: center; gap: .6rem; }
+input[type=text] { width: 100%; min-width: 0; font: inherit; font-size: 1.25rem; padding: .7rem .85rem; border: 2px solid var(--linie); border-radius: 4px; color: inherit; background: #fff; }
+input[type=text]:focus { outline: 3px solid #6aa9a2; outline-offset: 1px; border-color: var(--wand); }
+.fehler { color: var(--rot); font-weight: 600; margin: .75rem 0 0; }
+.fehler:empty { display: none; }
+
+.knoepfe { display: flex; gap: .75rem; margin-top: 1.25rem; }
+button { font: 600 1.0625rem/1.2 Barlow, system-ui, sans-serif; min-height: 3rem; padding: .7rem 1.25rem; border: 2px solid var(--wand); border-radius: 4px; background: #fff; color: var(--wand); cursor: pointer; }
+button.haupt { background: var(--wand); color: #fff; flex: 1; }
+button:hover { filter: brightness(.94); }
+button.haupt:hover { filter: brightness(1.25); }
+button:focus-visible { outline: 3px solid #6aa9a2; outline-offset: 2px; }
+button:disabled { opacity: .6; cursor: default; }
+
+/* Übersicht und Rangliste */
+ul, ol { list-style: none; margin: 0; padding: 0; }
+.zeile { display: flex; justify-content: space-between; gap: 1rem; padding: .7rem 0; border-top: 1px solid var(--linie); overflow-wrap: anywhere; }
+.zeile > :first-child { min-width: 0; }
+.pruefen { width: 100%; border: 0; border-top: 1px solid var(--linie); border-radius: 0; padding: .7rem 0; text-align: left; color: inherit; font-weight: 400; background: none; }
+.pruefen strong { display: block; font-weight: 600; margin-top: .15rem; }
+.rang { display: grid; grid-template-columns: 2rem 1fr auto; gap: .5rem; padding: .7rem 1.25rem; margin: 0 -1.25rem; border-top: 1px solid var(--linie); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.rang.ich { background: #e8f1ef; font-weight: 600; }
+.antwort { padding: .55rem .8rem; margin-bottom: .4rem; border-radius: 4px; background: #f1f5f4; overflow-wrap: anywhere; }
+.antwort.richtig { background: var(--gruen-hell); }
+.antwort.daneben { background: var(--rot-hell); }
+.antwort b { font-weight: 600; }
+.antwort .marke { font-weight: 600; font-size: .95rem; }
+.richtig .marke { color: var(--gruen); }
+.daneben .marke { color: var(--rot); }
+.antwort .wer { display: block; font-size: .95rem; color: var(--leise); }
+.laden { color: var(--auf-wand); text-align: center; padding-top: 4rem; }
