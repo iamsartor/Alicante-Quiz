@@ -55,11 +55,24 @@ window.QUIZ = {
       id: "februar",
       monat: "Februar",
       entwurf: true, // Frage und Antworten fehlen noch
-      frage: "Curry Grindel stellt den Betrieb ein. Die Frage dazu kommt noch.",
+      frage: "Curry Grindel schloss im Februar. Die Frage dazu kommt noch.",
       foto: "fotos/februar.jpg",
       fotoText: "Ladenfront mit dem Schild von Curry Grindel, die Fenster sind mit Papier abgeklebt"
     },
-    { id: "maerz", monat: "März", entwurf: true, frage: "Die Frage für März kommt noch." },
+    {
+      id: "maerz",
+      monat: "März",
+      typ: "schaetzen",
+      frage: "Der wievielte Geburtstag der Kleinen Pause wurde im März gefeiert?",
+      // Feier am 28.03.2026. Quellen:
+      // https://hamburg.t-online.de/region/hamburg/id_101189736/hamburg-kult-imbiss-kleine-pause-feiert-geburtstag.html
+      // https://fink.hamburg/2026/06/kleine-pause-grosser-trubel/
+      richtig: 40,
+      einheit: ". Geburtstag",
+      spielraum: 20,
+      punkte: 3,
+      aufloesung: "Der Imbiss auf St. Pauli wurde 40. Gefeiert wurde am 28. März, mit Essen und Getränken gegen Spende."
+    },
     { id: "april", monat: "April", entwurf: true, frage: "Die Frage für April kommt noch." },
     { id: "mai", monat: "Mai", entwurf: true, frage: "Die Frage für Mai kommt noch." },
     { id: "juni", monat: "Juni", entwurf: true, frage: "Die Frage für Juni kommt noch." },

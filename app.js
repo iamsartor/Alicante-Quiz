@@ -65,7 +65,7 @@
 
   function antwortText(frage, antwort) {
     if (antwort === undefined || antwort === null) return "Keine Antwort";
-    if (typeof antwort === "number") return `${zahl(antwort)}${frage.einheit ? " " + frage.einheit : ""}`;
+    if (typeof antwort === "number") return `${zahl(antwort)}${frage.einheit ? (frage.einheit.startsWith(".") ? "" : " ") + frage.einheit : ""}`;
     return String(antwort);
   }
 
