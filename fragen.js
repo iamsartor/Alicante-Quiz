@@ -51,7 +51,14 @@ window.QUIZ = {
       punkte: 3,
       aufloesung: "53 cm wurden am 10. Januar in Fuhlsbüttel gemessen. Vermutlich hat der Wind dort kräftig nachgeholfen: In Neuwiedenthal waren es am selben Tag nur 18 cm."
     },
-    { id: "februar", monat: "Februar", entwurf: true, frage: "Die Frage für Februar kommt noch." },
+    {
+      id: "februar",
+      monat: "Februar",
+      entwurf: true, // Frage und Antworten fehlen noch
+      frage: "Curry Grindel stellt den Betrieb ein. Die Frage dazu kommt noch.",
+      foto: "fotos/februar.jpg",
+      fotoText: "Ladenfront mit dem Schild von Curry Grindel, die Fenster sind mit Papier abgeklebt"
+    },
     { id: "maerz", monat: "März", entwurf: true, frage: "Die Frage für März kommt noch." },
     { id: "april", monat: "April", entwurf: true, frage: "Die Frage für April kommt noch." },
     { id: "mai", monat: "Mai", entwurf: true, frage: "Die Frage für Mai kommt noch." },
