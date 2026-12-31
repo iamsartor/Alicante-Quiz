@@ -36,9 +36,13 @@
     return bild;
   }
 
-  // Versteht "1240", "1.240" und "12,5".
+  // Eurobeträge immer mit zwei Nachkommastellen: 5,50 statt 5,5.
+  const wert = (frage, n) =>
+    (frage.einheit === "€" ? n.toLocaleString("de-DE", { minimumFractionDigits: 2 }) : zahl(n));
+
+  // Versteht "1240", "1.240", "12,5" und "5,50 €".
   function leseZahl(text) {
-    let t = text.trim().replace(/\s/g, "");
+    let t = text.replace(/[\s€]/g, "");
     if (t.includes(",")) t = t.replace(/\./g, "").replace(",", ".");
     else if (/^-?\d{1,3}(\.\d{3})+$/.test(t)) t = t.replace(/\./g, "");
     return /^-?\d+(\.\d+)?$/.test(t) ? Number(t) : null;
@@ -65,7 +69,7 @@
 
   function antwortText(frage, antwort) {
     if (antwort === undefined || antwort === null) return "Keine Antwort";
-    if (typeof antwort === "number") return `${zahl(antwort)}${frage.einheit ? (frage.einheit.startsWith(".") ? "" : " ") + frage.einheit : ""}`;
+    if (typeof antwort === "number") return `${wert(frage, antwort)}${frage.einheit ? (frage.einheit.startsWith(".") ? "" : " ") + frage.einheit : ""}`;
     return String(antwort);
   }
 
@@ -210,7 +214,7 @@
     } else {
       const feld = el("input", {
         type: "text", id: "zahl", inputMode: "decimal", autocomplete: "off",
-        value: vorhanden === undefined ? "" : String(vorhanden).replace(".", ","),
+        value: vorhanden === undefined ? "" : wert(f, vorhanden),
         oninput: () => { fehler.textContent = ""; beschrifte(feld.value.trim() !== ""); },
       });
       eingabe = [

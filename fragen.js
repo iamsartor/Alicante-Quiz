@@ -74,7 +74,16 @@ window.QUIZ = {
       aufloesung: "Der Imbiss auf St. Pauli wurde 40. Gefeiert wurde am 28. März, mit Essen und Getränken gegen Spende."
     },
     { id: "april", monat: "April", entwurf: true, frage: "Die Frage für April kommt noch." },
-    { id: "mai", monat: "Mai", entwurf: true, frage: "Die Frage für Mai kommt noch." },
+    {
+      id: "mai",
+      monat: "Mai",
+      typ: "schaetzen",
+      frage: "Das Kaifu-Freibad hat den ersten Tag geöffnet. Was kosten die Pommes 2026?",
+      richtig: 5.5, // im Code mit Punkt, angezeigt wird 5,50 €
+      einheit: "€",
+      spielraum: 3,
+      punkte: 3
+    },
     { id: "juni", monat: "Juni", entwurf: true, frage: "Die Frage für Juni kommt noch." },
     { id: "juli", monat: "Juli", entwurf: true, frage: "Die Frage für Juli kommt noch." },
     { id: "august", monat: "August", entwurf: true, frage: "Die Frage für August kommt noch." },
