@@ -249,7 +249,7 @@
         if (zurUebersicht || i === quiz.fragen.length - 1) uebersicht(); else frageseite(i + 1);
       },
     },
-      el("div", { className: "kopf" }, f.monat || `Frage ${i + 1}`,
+      el("div", { className: "kopf" }, f.jahreszeit || `Frage ${i + 1}`,
         el("small", {}, `Frage ${i + 1} von ${quiz.fragen.length}`)),
       foto(f.foto, f.fotoText),
       el("div", { className: "inhalt" },
@@ -362,7 +362,7 @@
     }
 
     return el("section", { className: "blatt" },
-      el("div", { className: "kopf" }, f.monat || `Frage ${i + 1}`,
+      el("div", { className: "kopf" }, f.jahreszeit || `Frage ${i + 1}`,
         el("small", {}, f.entwurf ? "Zählt noch nicht" : vonPunkten(punkteFuer(f, meine), maxPunkte(f)))),
       foto(f.aufloesungFoto || f.foto, f.fotoText),
       el("div", { className: "inhalt" },

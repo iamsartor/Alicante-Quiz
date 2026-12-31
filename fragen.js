@@ -5,15 +5,18 @@
 //   typ: "schaetzen"  richtig = Zahl, spielraum = ab dieser Abweichung gibt es 0 Punkte
 //
 // Freiwillig bei jeder Frage:
-//   monat, foto, fotoText (Bildbeschreibung), punkte (sonst 1),
+//   jahreszeit, foto, fotoText (Bildbeschreibung), punkte (sonst 1),
 //   aufloesung (Text nach dem Abgeben), aufloesungFoto
 //
 // entwurf: true  Die Frage ist schon sichtbar, zählt aber noch nicht. Die Zeile
 //                löschen, sobald Frage und Lösung stehen.
 //
+// Pro Jahreszeit sind beliebig viele Fragen möglich. Die Reihenfolge hier ist
+// die Reihenfolge im Quiz.
+//
 // Vorlage Auswahl mit Foto:
 //   {
-//     id: "mai", monat: "Mai", typ: "auswahl",
+//     id: "ausflug", jahreszeit: "Sommer", typ: "auswahl",
 //     frage: "Wo ist dieses Foto entstanden?",
 //     foto: "fotos/beispiel.svg", fotoText: "Kurze Beschreibung des Fotos",
 //     antworten: ["Antwort A", "Antwort B", "Antwort C"],
@@ -23,7 +26,7 @@
 //
 // Vorlage Schätzfrage:
 //   {
-//     id: "juni", monat: "Juni", typ: "schaetzen",
+//     id: "strecke", jahreszeit: "Herbst", typ: "schaetzen",
 //     frage: "Wie viele Kilometer waren es?",
 //     richtig: 100, einheit: "km", spielraum: 50, punkte: 3
 //   },
@@ -32,14 +35,14 @@
 // Für einen Neustart mit leerer Rangliste eine neue id beim Quiz vergeben.
 
 window.QUIZ = {
-  id: "jahresrueckblick-2026",
+  id: "jahreszeiten-2026",
   titel: "Unser Jahr 2026",
-  begruessung: "Zwölf Monate, zwölf Fragen: Wer hat am besten aufgepasst? Spiel, wann du magst. Die Auflösung siehst du, sobald du abgegeben hast.",
+  begruessung: "Winter, Frühling, Sommer, Herbst: Wer hat am besten aufgepasst? Spiel, wann du magst. Die Auflösung siehst du, sobald du abgegeben hast.",
 
   fragen: [
     {
-      id: "januar",
-      monat: "Januar",
+      id: "schnee",
+      jahreszeit: "Winter",
       typ: "schaetzen",
       frage: "Wie hoch lag der Schnee in Hamburg im Januar 2026 höchstens, gemessen am Flughafen?",
       // Schneehöhe an der DWD-Station Hamburg-Fuhlsbüttel, 10.01.2026. Quellen:
@@ -52,16 +55,16 @@ window.QUIZ = {
       aufloesung: "53 cm wurden am 10. Januar in Fuhlsbüttel gemessen. Vermutlich hat der Wind dort kräftig nachgeholfen: In Neuwiedenthal waren es am selben Tag nur 18 cm."
     },
     {
-      id: "februar",
-      monat: "Februar",
+      id: "curry-grindel",
+      jahreszeit: "Winter",
       entwurf: true, // Frage und Antworten fehlen noch
       frage: "Curry Grindel schloss im Februar. Die Frage dazu kommt noch.",
-      foto: "fotos/februar.jpg",
+      foto: "fotos/curry-grindel.jpg",
       fotoText: "Ladenfront mit dem Schild von Curry Grindel, die Fenster sind mit Papier abgeklebt"
     },
     {
-      id: "maerz",
-      monat: "März",
+      id: "kleine-pause",
+      jahreszeit: "Frühling",
       typ: "schaetzen",
       frage: "Der wievielte Geburtstag der Kleinen Pause wurde im März gefeiert?",
       // Feier am 28.03.2026. Quellen:
@@ -73,10 +76,9 @@ window.QUIZ = {
       punkte: 3,
       aufloesung: "Der Imbiss auf St. Pauli wurde 40. Gefeiert wurde am 28. März, mit Essen und Getränken gegen Spende."
     },
-    { id: "april", monat: "April", entwurf: true, frage: "Die Frage für April kommt noch." },
     {
-      id: "mai",
-      monat: "Mai",
+      id: "kaifu-pommes",
+      jahreszeit: "Frühling",
       typ: "schaetzen",
       frage: "Das Kaifu-Freibad hat den ersten Tag geöffnet. Was kosten die Pommes 2026?",
       richtig: 5.5, // im Code mit Punkt, angezeigt wird 5,50 €
@@ -84,12 +86,7 @@ window.QUIZ = {
       spielraum: 3,
       punkte: 3
     },
-    { id: "juni", monat: "Juni", entwurf: true, frage: "Die Frage für Juni kommt noch." },
-    { id: "juli", monat: "Juli", entwurf: true, frage: "Die Frage für Juli kommt noch." },
-    { id: "august", monat: "August", entwurf: true, frage: "Die Frage für August kommt noch." },
-    { id: "september", monat: "September", entwurf: true, frage: "Die Frage für September kommt noch." },
-    { id: "oktober", monat: "Oktober", entwurf: true, frage: "Die Frage für Oktober kommt noch." },
-    { id: "november", monat: "November", entwurf: true, frage: "Die Frage für November kommt noch." },
-    { id: "dezember", monat: "Dezember", entwurf: true, frage: "Die Frage für Dezember kommt noch." }
+    { id: "sommer", jahreszeit: "Sommer", entwurf: true, frage: "Die Fragen für den Sommer kommen noch." },
+    { id: "herbst", jahreszeit: "Herbst", entwurf: true, frage: "Die Fragen für den Herbst kommen noch." }
   ]
 };
