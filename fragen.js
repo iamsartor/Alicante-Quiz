@@ -11,6 +11,9 @@
 // entwurf: true  Die Frage ist schon sichtbar, zählt aber noch nicht. Die Zeile
 //                löschen, sobald Frage und Lösung stehen.
 //
+// festlegen: true  Für eine Frage, deren Lösung die nächste Frage verrät. Sie muss
+//                  beantwortet werden und ist nach „Weiter“ nicht mehr änderbar.
+//
 // Pro Jahreszeit sind beliebig viele Fragen möglich. Die Reihenfolge hier ist
 // die Reihenfolge im Quiz.
 //

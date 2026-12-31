@@ -53,7 +53,9 @@
   // Fragen mit "entwurf: true" sind schon zu sehen, zählen aber noch nicht.
   const maxPunkte = (frage) => (frage.entwurf ? 0 : frage.punkte ?? 1);
   const beantwortbar = (frage) => frage.typ === "schaetzen" || frage.antworten?.length > 0;
-  const istOffen = (frage) => beantwortbar(frage) && stand.antworten[frage.id] === undefined;
+  const istFest = (frage) => stand.fest?.includes(frage.id) === true;
+  const istOffen = (frage) => beantwortbar(frage)
+    && (stand.antworten[frage.id] === undefined || (frage.festlegen && !istFest(frage)));
   const gesamtPunkte = () => quiz.fragen.reduce((s, f) => s + maxPunkte(f), 0);
 
   function punkteFuer(frage, antwort) {
@@ -201,19 +203,19 @@
     const fehler = el("p", { className: "fehler", role: "alert" });
     const weiter = el("button", { className: "haupt" });
     const vorhanden = stand.antworten[f.id];
-    const beschrifte = (hat) => { weiter.textContent = zurUebersicht ? "Zur Übersicht" : hat || !beantwortbar(f) ? "Weiter" : "Überspringen"; };
+    const beschrifte = (hat) => { weiter.textContent = zurUebersicht ? "Zur Übersicht" : hat || f.festlegen || !beantwortbar(f) ? "Weiter" : "Überspringen"; };
     beschrifte(vorhanden !== undefined);
 
     let eingabe;
     if (f.typ !== "schaetzen") {
       eingabe = (f.antworten || []).map((a) => el("label", { className: "option" },
         el("input", {
-          type: "radio", name: "antwort", checked: vorhanden === a,
-          onchange: () => { stand.antworten[f.id] = a; sichere(); beschrifte(true); },
+          type: "radio", name: "antwort", checked: vorhanden === a, disabled: istFest(f),
+          onchange: () => { stand.antworten[f.id] = a; sichere(); beschrifte(true); fehler.textContent = ""; },
         }), a));
     } else {
       const feld = el("input", {
-        type: "text", id: "zahl", inputMode: "decimal", autocomplete: "off",
+        type: "text", id: "zahl", inputMode: "decimal", autocomplete: "off", disabled: istFest(f),
         value: vorhanden === undefined ? "" : wert(f, vorhanden),
         oninput: () => { fehler.textContent = ""; beschrifte(feld.value.trim() !== ""); },
       });
@@ -246,6 +248,15 @@
       onsubmit: (e) => {
         e.preventDefault();
         if (!uebernehmen()) return;
+        // Die nächste Frage verrät diese hier: Antwort ist Pflicht und gilt ab jetzt.
+        if (f.festlegen && !istFest(f)) {
+          if (stand.antworten[f.id] === undefined) {
+            fehler.textContent = "Hier brauchst du eine Antwort, denn die nächste Frage verrät die Lösung.";
+            return;
+          }
+          stand.fest = [...(stand.fest || []), f.id];
+          sichere();
+        }
         if (zurUebersicht || i === quiz.fragen.length - 1) uebersicht(); else frageseite(i + 1);
       },
     },
@@ -255,6 +266,9 @@
       el("div", { className: "inhalt" },
         titel(f.frage),
         el("fieldset", { "aria-label": f.frage }, eingabe),
+        f.festlegen && el("p", { className: "leise" }, istFest(f)
+          ? "Deine Antwort steht fest, weil die nächste Frage die Lösung verrät."
+          : "Nach „Weiter“ kannst du diese Antwort nicht mehr ändern."),
         fehler,
         el("div", { className: "knoepfe" },
           !zurUebersicht && el("button", {
