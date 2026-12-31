@@ -1,0 +1,47 @@
+name: Quiz veröffentlichen
+
+# Lädt die Seite bei jeder Änderung auf main zu Firebase Hosting hoch.
+# Braucht das Secret FIREBASE_SERVICE_ACCOUNT, siehe README.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: veroeffentlichen
+
+jobs:
+  hosting:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      SCHLUESSEL: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+    steps:
+      - name: Noch nicht eingerichtet
+        if: env.SCHLUESSEL == ''
+        run: echo "::notice::Das Secret FIREBASE_SERVICE_ACCOUNT fehlt noch. Es wurde nichts veröffentlicht."
+
+      - uses: actions/checkout@v5
+        if: env.SCHLUESSEL != ''
+        with:
+          persist-credentials: false
+
+      - name: Zu Firebase Hosting hochladen
+        if: env.SCHLUESSEL != ''
+        run: |
+          export GOOGLE_APPLICATION_CREDENTIALS="$RUNNER_TEMP/schluessel.json"
+          printf '%s' "$SCHLUESSEL" > "$GOOGLE_APPLICATION_CREDENTIALS"
+          projekt=$(jq -er .project_id "$GOOGLE_APPLICATION_CREDENTIALS") || {
+            echo "::error::Das Secret ist keine vollständige Schlüsseldatei. Bitte den ganzen Inhalt der JSON-Datei einfügen."
+            exit 1
+          }
+          # Feste Version: Neuere verlangen Rechte, die der Schlüssel nicht hat.
+          npx --yes firebase-tools@14.27.0 deploy --only hosting --project "$projekt" --non-interactive
+          echo "Das Quiz ist online: https://$projekt.web.app" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Schlüssel löschen
+        if: always()
+        run: rm -f "$RUNNER_TEMP/schluessel.json"
