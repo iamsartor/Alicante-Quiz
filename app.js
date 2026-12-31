@@ -46,11 +46,14 @@
 
   // ---------- Punkte ----------
 
-  const maxPunkte = (frage) => frage.punkte ?? 1;
+  // Fragen mit "entwurf: true" sind schon zu sehen, zählen aber noch nicht.
+  const maxPunkte = (frage) => (frage.entwurf ? 0 : frage.punkte ?? 1);
+  const beantwortbar = (frage) => frage.typ === "schaetzen" || frage.antworten?.length > 0;
+  const istOffen = (frage) => beantwortbar(frage) && stand.antworten[frage.id] === undefined;
   const gesamtPunkte = () => quiz.fragen.reduce((s, f) => s + maxPunkte(f), 0);
 
   function punkteFuer(frage, antwort) {
-    if (antwort === undefined || antwort === null) return 0;
+    if (frage.entwurf || antwort === undefined || antwort === null) return 0;
     if (frage.typ === "auswahl") return antwort === frage.richtig ? maxPunkte(frage) : 0;
     if (typeof antwort !== "number") return 0;
     const naehe = 1 - Math.abs(antwort - frage.richtig) / frage.spielraum;
@@ -83,6 +86,7 @@
       else if (ids.has(f.id)) fehler.push(wo + `Die id „${f.id}“ gibt es doppelt.`);
       ids.add(f.id);
       if (!f.frage) fehler.push(wo + "Der Fragetext fehlt.");
+      if (f.entwurf) return;
       if (f.typ === "auswahl") {
         if (!Array.isArray(f.antworten) || f.antworten.length < 2) fehler.push(wo + "Es braucht mindestens zwei Antworten.");
         else if (!f.antworten.includes(f.richtig)) fehler.push(wo + "„richtig“ stimmt mit keiner Antwort genau überein.");
@@ -116,7 +120,7 @@
     const erfunden = ["Alex (erfunden)", "Kim (erfunden)", "Robin (erfunden)"].map((name, n) => ({
       uid: `demo-${n}`,
       name,
-      antworten: Object.fromEntries(quiz.fragen.map((f, i) => [
+      antworten: Object.fromEntries(quiz.fragen.filter((f) => !f.entwurf).map((f, i) => [
         f.id,
         f.typ === "auswahl"
           ? ((i + n) % 2 ? f.richtig : f.antworten[(i + n) % f.antworten.length])
@@ -174,7 +178,7 @@
         }
         stand.name = name.value.trim();
         sichere();
-        const offen = quiz.fragen.findIndex((f) => stand.antworten[f.id] === undefined);
+        const offen = quiz.fragen.findIndex(istOffen);
         if (offen === -1) uebersicht(); else frageseite(offen);
       },
     },
@@ -193,12 +197,12 @@
     const fehler = el("p", { className: "fehler", role: "alert" });
     const weiter = el("button", { className: "haupt" });
     const vorhanden = stand.antworten[f.id];
-    const beschrifte = (hat) => { weiter.textContent = zurUebersicht ? "Zur Übersicht" : hat ? "Weiter" : "Überspringen"; };
+    const beschrifte = (hat) => { weiter.textContent = zurUebersicht ? "Zur Übersicht" : hat || !beantwortbar(f) ? "Weiter" : "Überspringen"; };
     beschrifte(vorhanden !== undefined);
 
     let eingabe;
-    if (f.typ === "auswahl") {
-      eingabe = f.antworten.map((a) => el("label", { className: "option" },
+    if (f.typ !== "schaetzen") {
+      eingabe = (f.antworten || []).map((a) => el("label", { className: "option" },
         el("input", {
           type: "radio", name: "antwort", checked: vorhanden === a,
           onchange: () => { stand.antworten[f.id] = a; sichere(); beschrifte(true); },
@@ -257,7 +261,7 @@
   }
 
   function uebersicht() {
-    const offen = quiz.fragen.filter((f) => stand.antworten[f.id] === undefined).length;
+    const offen = quiz.fragen.filter(istOffen).length;
     const fehler = el("p", { className: "fehler", role: "alert" });
     const knopf = el("button", {
       className: "haupt",
@@ -290,7 +294,7 @@
           ? `${offen === 1 ? "Eine Frage ist" : offen + " Fragen sind"} noch offen. Tippe auf eine Frage, um sie zu ändern.`
           : "Tippe auf eine Frage, um sie zu ändern. Nach dem Abgeben geht das nicht mehr."),
         quiz.fragen.map((f, i) => el("button", { className: "pruefen", onclick: () => frageseite(i, true) },
-          f.frage, el("strong", {}, antwortText(f, stand.antworten[f.id])))),
+          f.frage, el("strong", {}, beantwortbar(f) ? antwortText(f, stand.antworten[f.id]) : "Noch keine Frage"))),
         fehler,
         el("div", { className: "knoepfe" }, knopf))));
   }
@@ -323,7 +327,10 @@
             el("span", {}, e.uid === ich.uid ? `${e.name} (du)` : e.name),
             el("span", {}, punkteText(e.punkte))))),
           el("div", { className: "knoepfe" },
-            el("button", { onclick: ergebnisseite }, "Stand aktualisieren")))),
+            el("button", { onclick: ergebnisseite }, "Stand aktualisieren"),
+            !window.FIREBASE_CONFIG && el("button", {
+              onclick: () => { merke("demo", null); stand = { name: stand.name, antworten: {} }; sichere(); startseite(); },
+            }, "Demo neu starten")))),
       quiz.fragen.map((f, i) => aufloesung(f, i, ich, liste)));
   }
 
@@ -334,30 +341,30 @@
       el("b", {}, text), marke && el("span", { className: "marke" }, ` · ${marke}`), wer && el("span", { className: "wer" }, wer));
 
     let zeilen;
-    if (f.typ === "auswahl") {
-      zeilen = f.antworten.map((a) => {
+    if (f.typ !== "schaetzen") {
+      zeilen = (f.antworten || []).map((a) => {
         const richtig = a === f.richtig, meins = a === meine;
         return kasten(richtig ? "richtig" : meins ? "daneben" : "", a,
           richtig ? "Richtig" : meins ? "Deine Antwort" : null, namen((x) => x === a));
       });
-      const ohne = namen((x) => x === undefined);
+      const ohne = beantwortbar(f) && namen((x) => x === undefined);
       if (ohne) zeilen.push(kasten("", "Keine Antwort", null, ohne));
     } else {
-      zeilen = [kasten("richtig", antwortText(f, f.richtig), "Richtig")].concat(
+      zeilen = (f.entwurf ? [] : [kasten("richtig", antwortText(f, f.richtig), "Richtig")]).concat(
         liste.filter((e) => typeof e.antworten[f.id] === "number")
-          .sort((a, b) => Math.abs(a.antworten[f.id] - f.richtig) - Math.abs(b.antworten[f.id] - f.richtig))
+          .sort((a, b) => Math.abs(a.antworten[f.id] - f.richtig) - Math.abs(b.antworten[f.id] - f.richtig) || 0)
           .map((e) => kasten("", antwortText(f, e.antworten[f.id]), null,
-            `${e.uid === ich.uid ? "Du" : e.name}, ${punkteText(punkteFuer(f, e.antworten[f.id]))}`)));
+            (e.uid === ich.uid ? "Du" : e.name) + (f.entwurf ? "" : `, ${punkteText(punkteFuer(f, e.antworten[f.id]))}`))));
     }
 
     return el("section", { className: "blatt" },
       el("div", { className: "kopf" }, f.monat || `Frage ${i + 1}`,
-        el("small", {}, vonPunkten(punkteFuer(f, meine), maxPunkte(f)))),
+        el("small", {}, f.entwurf ? "Zählt noch nicht" : vonPunkten(punkteFuer(f, meine), maxPunkte(f)))),
       foto(f.aufloesungFoto || f.foto, f.fotoText),
       el("div", { className: "inhalt" },
         el("h3", {}, f.frage),
         el("ul", {}, zeilen),
-        f.aufloesung && el("p", { style: "margin:1rem 0 0" }, f.aufloesung)));
+        (f.aufloesung || f.entwurf) && el("p", { style: "margin:1rem 0 0" }, f.aufloesung || "Die Lösung folgt.")));
   }
 
   function stoerung(grund, nochmal) {
@@ -387,11 +394,13 @@
     zeige(el("p", { className: "laden", role: "status" }, "Quiz wird geladen …"));
     try {
       if (!speicher) speicher = config ? await firebaseSpeicher(config) : demoSpeicher();
-      if (!config) {
-        const hinweis = document.getElementById("hinweis");
-        hinweis.textContent = "Demo-Modus: Ergebnisse bleiben nur in diesem Browser.";
-        hinweis.hidden = false;
-      }
+      const entwuerfe = quiz.fragen.filter((f) => f.entwurf).length;
+      const hinweis = document.getElementById("hinweis");
+      hinweis.textContent = [
+        !config && "Demo-Modus: Ergebnisse bleiben nur in diesem Browser.",
+        entwuerfe > 0 && `${entwuerfe} von ${quiz.fragen.length} Fragen sind noch nicht fertig.`,
+      ].filter(Boolean).join(" ");
+      hinweis.hidden = !hinweis.textContent;
       const gemerkt = lies("stand");
       if (gemerkt?.antworten) stand = gemerkt;
       if (await speicher.meins()) ergebnisseite(); else startseite();

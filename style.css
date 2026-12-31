@@ -51,7 +51,7 @@ input[type=text]:focus { outline: 3px solid #6aa9a2; outline-offset: 1px; border
 .fehler { color: var(--rot); font-weight: 600; margin: .75rem 0 0; }
 .fehler:empty { display: none; }
 
-.knoepfe { display: flex; gap: .75rem; margin-top: 1.25rem; }
+.knoepfe { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.25rem; }
 button { font: 600 1.0625rem/1.2 Barlow, system-ui, sans-serif; min-height: 3rem; padding: .7rem 1.25rem; border: 2px solid var(--wand); border-radius: 4px; background: #fff; color: var(--wand); cursor: pointer; }
 button.haupt { background: var(--wand); color: #fff; flex: 1; }
 button:hover { filter: brightness(.94); }

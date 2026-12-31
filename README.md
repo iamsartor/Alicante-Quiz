@@ -9,6 +9,7 @@ Ohne Firebase läuft das Quiz im Demo-Modus mit erfundenen Mitspielern. So läss
 - Alle Fragen stehen in `fragen.js`. Oben in der Datei ist erklärt, welche Angaben es gibt.
 - Fotos kommen in den Ordner `fotos/` und werden mit `foto: "fotos/name.jpg"` eingebunden. Groß- und Kleinschreibung müssen stimmen. JPG, PNG und WebP funktionieren, HEIC nicht in jedem Browser.
 - Titel und Text der Link-Vorschau stehen in `index.html`.
+- Fragen mit `entwurf: true` sind sichtbar, zählen aber nicht. Oben auf der Seite steht, wie viele noch offen sind. Vor dem Verschicken sollte keine mehr übrig sein.
 - Fehlt etwas in den Fragen, zeigt die Seite an, bei welcher Frage.
 
 **Achtung, öffentlich:** Alles in diesem Repository kann jeder sehen, auch Fotos und die richtigen Antworten in `fragen.js`. Gelöschte Fotos bleiben im Verlauf. Handyfotos enthalten oft den Aufnahmeort. Vor dem Hochladen Fotos auf etwa 1600 Pixel verkleinern und die Metadaten entfernen.

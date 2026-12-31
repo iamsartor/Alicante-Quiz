@@ -8,63 +8,59 @@
 //   monat, foto, fotoText (Bildbeschreibung), punkte (sonst 1),
 //   aufloesung (Text nach dem Abgeben), aufloesungFoto
 //
+// entwurf: true  Die Frage ist schon sichtbar, zählt aber noch nicht. Die Zeile
+//                löschen, sobald Frage und Lösung stehen.
+//
+// Vorlage Auswahl mit Foto:
+//   {
+//     id: "mai", monat: "Mai", typ: "auswahl",
+//     frage: "Wo ist dieses Foto entstanden?",
+//     foto: "fotos/beispiel.svg", fotoText: "Kurze Beschreibung des Fotos",
+//     antworten: ["Antwort A", "Antwort B", "Antwort C"],
+//     richtig: "Antwort B",
+//     aufloesung: "Die Geschichte dazu."
+//   },
+//
+// Vorlage Schätzfrage:
+//   {
+//     id: "juni", monat: "Juni", typ: "schaetzen",
+//     frage: "Wie viele Kilometer waren es?",
+//     richtig: 100, einheit: "km", spielraum: 50, punkte: 3
+//   },
+//
 // Sobald der Link verschickt ist, Fragen, ids und Antworten nicht mehr ändern.
 // Für einen Neustart mit leerer Rangliste eine neue id beim Quiz vergeben.
 
 window.QUIZ = {
-  id: "rueckblick-2026",
+  id: "jahresrueckblick-2026",
   titel: "Unser Jahr 2026",
-  begruessung: "Zwölf Monate, ein paar Fotos und die Frage, wer am besten aufgepasst hat. Spiel, wann du magst. Die Auflösung siehst du, sobald du abgegeben hast.",
+  begruessung: "Zwölf Monate, zwölf Fragen: Wer hat am besten aufgepasst? Spiel, wann du magst. Die Auflösung siehst du, sobald du abgegeben hast.",
 
   fragen: [
     {
-      id: "januar-foto",
+      id: "januar",
       monat: "Januar",
-      typ: "auswahl",
-      frage: "Beispiel: Wo ist dieses Foto entstanden?",
-      foto: "fotos/beispiel.svg",
-      fotoText: "Platzhalter für euer Foto",
-      antworten: ["In den Bergen", "Am See", "Auf dem Balkon", "Im Stau"],
-      richtig: "Am See",
-      aufloesung: "Hier erzählt ihr die Geschichte hinter dem Foto."
-    },
-    {
-      id: "april-zitat",
-      monat: "April",
-      typ: "auswahl",
-      frage: "Beispiel: Von wem stammt der Satz „Das dauert höchstens zehn Minuten“?",
-      antworten: ["Person A", "Person B", "Person C", "Person D"],
-      richtig: "Person C",
-      aufloesung: "Es waren dann vier Stunden."
-    },
-    {
-      id: "juli-kilometer",
-      monat: "Juli",
       typ: "schaetzen",
-      frage: "Beispiel: Wie viele Kilometer sind wir im Sommerurlaub gefahren?",
-      richtig: 1240,
-      einheit: "km",
-      spielraum: 800,
+      frage: "Wie hoch lag der Schnee in Hamburg im Januar 2026 höchstens, gemessen am Flughafen?",
+      // Schneehöhe an der DWD-Station Hamburg-Fuhlsbüttel, 10.01.2026. Quellen:
+      // https://www.wetterkontor.de/de/wetter/deutschland/extremwerte-hamburg.asp?id=20260110
+      // https://www.hamburgwasser.de/umwelt/wasserreport2026
+      richtig: 53,
+      einheit: "cm",
+      spielraum: 40,
       punkte: 3,
-      aufloesung: "Je näher du dran bist, desto mehr Punkte gibt es."
+      aufloesung: "53 cm wurden am 10. Januar in Fuhlsbüttel gemessen. Vermutlich hat der Wind dort kräftig nachgeholfen: In Neuwiedenthal waren es am selben Tag nur 18 cm."
     },
-    {
-      id: "oktober-gericht",
-      monat: "Oktober",
-      typ: "auswahl",
-      frage: "Beispiel: Was gab es beim Spieleabend zu essen, nachdem der Ofen ausgefallen war?",
-      antworten: ["Pizza vom Lieferdienst", "Brot mit allem", "Raclette", "Nur Chips"],
-      richtig: "Brot mit allem"
-    },
-    {
-      id: "dezember-fotos",
-      monat: "Dezember",
-      typ: "schaetzen",
-      frage: "Beispiel: Wie viele Fotos wurden dieses Jahr in unserer Gruppe geteilt?",
-      richtig: 412,
-      einheit: "Fotos",
-      spielraum: 300,
-      punkte: 3
-    }
+    { id: "februar", monat: "Februar", entwurf: true, frage: "Die Frage für Februar kommt noch." },
+    { id: "maerz", monat: "März", entwurf: true, frage: "Die Frage für März kommt noch." },
+    { id: "april", monat: "April", entwurf: true, frage: "Die Frage für April kommt noch." },
+    { id: "mai", monat: "Mai", entwurf: true, frage: "Die Frage für Mai kommt noch." },
+    { id: "juni", monat: "Juni", entwurf: true, frage: "Die Frage für Juni kommt noch." },
+    { id: "juli", monat: "Juli", entwurf: true, frage: "Die Frage für Juli kommt noch." },
+    { id: "august", monat: "August", entwurf: true, frage: "Die Frage für August kommt noch." },
+    { id: "september", monat: "September", entwurf: true, frage: "Die Frage für September kommt noch." },
+    { id: "oktober", monat: "Oktober", entwurf: true, frage: "Die Frage für Oktober kommt noch." },
+    { id: "november", monat: "November", entwurf: true, frage: "Die Frage für November kommt noch." },
+    { id: "dezember", monat: "Dezember", entwurf: true, frage: "Die Frage für Dezember kommt noch." }
   ]
 };
