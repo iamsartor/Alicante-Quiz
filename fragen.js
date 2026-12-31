@@ -96,6 +96,14 @@ window.QUIZ = {
       richtig: "7:1",
       aufloesung: "7:1 am 14. Juni, ein Kantersieg zum Auftakt."
     },
+    {
+      id: "goebenbruecke",
+      jahreszeit: "Sommer",
+      entwurf: true, // Frage und Antworten fehlen noch
+      frage: "Im August war die Goebenbrücke gesperrt. Die Frage dazu kommt noch.",
+      foto: "fotos/goebenbruecke.jpg",
+      fotoText: "Umleitungsschilder für Radfahrer und Fußgänger vor den Brücken am Isebekkanal"
+    },
     { id: "herbst", jahreszeit: "Herbst", entwurf: true, frage: "Die Fragen für den Herbst kommen noch." }
   ]
 };
