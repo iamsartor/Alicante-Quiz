@@ -215,7 +215,7 @@
       });
       eingabe = [
         el("label", { className: "feldname", htmlFor: "zahl" }, "Deine Schätzung"),
-        el("div", { className: "feld" }, feld, f.einheit && el("span", {}, f.einheit)),
+        el("div", { className: "feld" }, feld, f.einheit && el("span", { className: "einheit" }, f.einheit.replace(/^\.\s*/, ""))),
       ];
     }
 
