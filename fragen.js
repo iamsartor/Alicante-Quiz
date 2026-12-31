@@ -86,7 +86,16 @@ window.QUIZ = {
       spielraum: 3,
       punkte: 3
     },
-    { id: "sommer", jahreszeit: "Sommer", entwurf: true, frage: "Die Fragen für den Sommer kommen noch." },
+    {
+      id: "wm-auftakt",
+      jahreszeit: "Sommer",
+      typ: "auswahl",
+      frage: "Fußball-WM im Juni: Wie ging das deutsche Auftaktspiel gegen Curaçao aus?",
+      // https://dfb.de/news/71-gegen-curacao-kantersieg-zum-auftakt
+      antworten: ["3:0", "4:1", "5:0", "7:1"],
+      richtig: "7:1",
+      aufloesung: "7:1 am 14. Juni, ein Kantersieg zum Auftakt."
+    },
     { id: "herbst", jahreszeit: "Herbst", entwurf: true, frage: "Die Fragen für den Herbst kommen noch." }
   ]
 };
